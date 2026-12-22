@@ -1,13 +1,27 @@
 // TODO: Implement `IndexMut<&TicketId>` and `IndexMut<TicketId>` for `TicketStore`.
 
-use std::ops::Index;
 use ticket_fields::{TicketDescription, TicketTitle};
+use std::ops::{Index, IndexMut};
 
 #[derive(Clone)]
 pub struct TicketStore {
     tickets: Vec<Ticket>,
     counter: u64,
 }
+
+impl IndexMut<TicketId> for TicketStore{
+        fn index_mut(&mut self, index: TicketId) -> &mut Self::Output{
+            self.tickets.iter_mut().find(|t| t.id == index).expect("mess")
+        }
+    }
+
+impl IndexMut<&TicketId> for TicketStore{
+        fn index_mut(&mut self, index: &TicketId) -> &mut Self::Output{
+            &mut self[*index]
+        }
+    }
+
+
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct TicketId(u64);

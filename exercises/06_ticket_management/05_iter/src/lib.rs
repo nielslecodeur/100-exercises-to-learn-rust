@@ -17,6 +17,7 @@ pub struct Ticket {
     status: Status,
 }
 
+
 #[derive(Clone, Debug, Copy, PartialEq)]
 pub enum Status {
     ToDo,
@@ -33,6 +34,10 @@ impl TicketStore {
 
     pub fn add_ticket(&mut self, ticket: Ticket) {
         self.tickets.push(ticket);
+    }
+
+    pub fn iter(&self)->std::slice::Iter<'_, Ticket>{
+            self.tickets.iter()
     }
 }
 
